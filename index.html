@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="以下内容可能不适合未满18岁的人群观看，我们需要确认您的年龄。">
+<link rel="canonical" href="https://xg1664202315-ai.github.io/rr/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://xg1664202315-ai.github.io/rr/">
+<meta property="og:title" content="您是否已满18岁">
+<meta property="og:description" content="以下内容可能不适合未满18岁的人群观看，我们需要确认您的年龄。">
+<meta property="og:image" content="https://xg1664202315-ai.github.io/rr/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="您是否已满18岁">
+<meta name="twitter:description" content="以下内容可能不适合未满18岁的人群观看，我们需要确认您的年龄。">
+<meta name="twitter:image" content="https://xg1664202315-ai.github.io/rr/share.jpg">
+<title>您是否已满18岁</title>
+<link rel="preload" as="image" href="cover.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23ff2442'/%3E%3Ctext x='32' y='43' font-size='30' font-family='Arial Black,Arial,sans-serif' font-weight='900' text-anchor='middle' fill='white'%3E18%3C/text%3E%3C/svg%3E">
+<style>
+  :root { color-scheme: dark; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; width: 100%; height: 100%; background: #000; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+  }
+  button { font: inherit; }
+  #app {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* 封面 */
+  .cover {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #0b0612;
+    opacity: 1;
+    visibility: visible;
+    transition: opacity .42s ease, visibility .42s ease;
+  }
+  .cover.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .cover__img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center center;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    pointer-events: none;
+    animation: cover-in .6s ease both;
+  }
+  /* 竖屏铺满裁切，横屏完整显示，按钮热点跟着同一套计算走 */
+  @media (orientation: portrait) {
+    .cover__img { object-fit: cover; }
+  }
+  @keyframes cover-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cover__img { animation: none; }
+    .cover, .toast, .end { transition: none; }
+  }
+
+  /* 封面图里已经画好了两个按钮，这里用透明热点盖在它们上面 */
+  .hotspot {
+    position: absolute;
+    display: block;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    border-radius: 18px;
+    opacity: 0;
+    pointer-events: none;
+    touch-action: manipulation;
+    -webkit-appearance: none;
+    appearance: none;
+    z-index: 2;
+  }
+  body.ready .hotspot {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .hotspot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    transition: box-shadow .18s ease, background-color .18s ease;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hotspot.accept:hover::after {
+      background: rgba(255, 255, 255, .08);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .6), 0 0 30px rgba(255, 36, 66, .45);
+    }
+    .hotspot.decline:hover::after {
+      background: rgba(255, 255, 255, .06);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, .3);
+    }
+  }
+  .hotspot:active::after { background: rgba(255, 255, 255, .16); }
+  .hotspot:focus-visible::after { box-shadow: 0 0 0 4px rgba(255, 255, 255, .9); }
+  .hotspot.accept.attention::after { animation: accept-pulse 1s ease-out 2; }
+  @keyframes accept-pulse {
+    0% { box-shadow: 0 0 0 0 rgba(255, 36, 66, .55); }
+    100% { box-shadow: 0 0 0 18px rgba(255, 36, 66, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hotspot.accept.attention::after { animation: none; }
+  }
+
+  /* 视频层 */
+  .player {
+    position: absolute;
+    inset: 0;
+    display: none;
+    background: #000;
+    z-index: 5;
+  }
+  .player.on { display: block; }
+  .video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center center;
+    background: #000;
+    outline: none;
+  }
+  .loading {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    z-index: 7;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+    pointer-events: none;
+  }
+  .loading.show {
+    opacity: 1;
+    visibility: visible;
+  }
+  .spinner {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2.5px solid rgba(255, 255, 255, .2);
+    border-top-color: #ff2442;
+    animation: spin .8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .play-fallback {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    border: 0;
+    background: rgba(0, 0, 0, .35);
+    color: #fff;
+    font-size: 16px;
+    letter-spacing: .08em;
+    cursor: pointer;
+    z-index: 8;
+  }
+  .player.need-play .play-fallback { display: flex; }
+  .play-fallback__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: rgba(255, 36, 66, .92);
+    box-shadow: 0 10px 40px rgba(255, 36, 66, .38);
+  }
+  .play-fallback__icon::before {
+    content: "";
+    display: block;
+    margin-left: 5px;
+    border-left: 22px solid #fff;
+    border-top: 14px solid transparent;
+    border-bottom: 14px solid transparent;
+  }
+  .play-fallback__text { text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
+  .play-error {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px;
+    text-align: center;
+    color: #fff;
+    background: #000;
+    font-size: 15px;
+    line-height: 1.8;
+    z-index: 9;
+  }
+
+  /* 播完后的收尾页 */
+  .end {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    display: flex;
+    padding: 24px;
+    overflow: auto;
+    background: rgba(4, 2, 8, .88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    transition: opacity .28s ease;
+  }
+  .end.show { opacity: 1; }
+  .end__card {
+    margin: auto;
+    width: min(420px, 100%);
+    text-align: center;
+    color: #fff;
+  }
+  .end__kicker {
+    margin: 0 0 6px;
+    font-size: 44px;
+    line-height: 1;
+  }
+  .end__title {
+    margin: 0 0 12px;
+    font-size: clamp(36px, 10vw, 54px);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: .04em;
+  }
+  .end__sub {
+    margin: 0 0 30px;
+    color: rgba(255, 255, 255, .72);
+    font-size: 15px;
+    letter-spacing: .04em;
+  }
+  .end__actions { display: grid; gap: 12px; }
+  .btn {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 22px;
+    border-radius: 999px;
+    border: 0;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .12s ease, background-color .12s ease;
+  }
+  .btn:active { transform: scale(.985); }
+  .btn--solid {
+    background: #ff2442;
+    color: #fff;
+    box-shadow: 0 10px 34px rgba(255, 36, 66, .32);
+  }
+  .btn--ghost {
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    border: 1.5px solid rgba(255, 255, 255, .3);
+  }
+  .btn--ghost:hover { background: rgba(255, 255, 255, .14); }
+  .link {
+    margin-top: 18px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: rgba(255, 255, 255, .56);
+    font-size: 14px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+  .link:hover { color: rgba(255, 255, 255, .85); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: max(26px, calc(env(safe-area-inset-bottom) + 16px));
+    z-index: 30;
+    max-width: calc(100vw - 40px);
+    padding: 11px 18px;
+    border-radius: 999px;
+    background: rgba(18, 18, 22, .92);
+    color: #fff;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, .4);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translate(-50%, 10px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="cover" class="cover" aria-label="年龄确认">
+    <img id="coverImg" class="cover__img" src="cover.jpg" alt="您是否已满18岁" draggable="false">
+    <button id="acceptBtn" class="hotspot accept" type="button" aria-label="已满18岁"></button>
+    <button id="declineBtn" class="hotspot decline" type="button" aria-label="未满18岁"></button>
+  </section>
+
+  <section id="player" class="player" aria-hidden="true">
+    <video id="video" class="video" preload="metadata" playsinline webkit-playsinline></video>
+    <div id="loading" class="loading" aria-hidden="true"><span class="spinner"></span></div>
+    <button id="playFallback" class="play-fallback" type="button">
+      <span class="play-fallback__icon" aria-hidden="true"></span>
+      <span class="play-fallback__text">点击播放</span>
+    </button>
+    <div id="playError" class="play-error" hidden>
+      视频加载失败，请刷新页面重试。
+    </div>
+  </section>
+
+  <section id="endScreen" class="end" hidden aria-label="播放结束">
+    <div class="end__card">
+      <p class="end__kicker" aria-hidden="true">🎣</p>
+      <h1 class="end__title">你被整了</h1>
+      <p class="end__sub">Never gonna give you up</p>
+      <div class="end__actions">
+        <button id="replayBtn" class="btn btn--solid" type="button">再放一遍</button>
+        <button id="shareBtn" class="btn btn--ghost" type="button">发给朋友</button>
+      </div>
+      <button id="backBtn" class="link" type="button">回到封面</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</main>
+<script>
+(function () {
+  'use strict';
+
+  var IMAGE_W = 941;
+  var IMAGE_H = 1672;
+
+  var cover = document.getElementById('cover');
+  var coverImg = document.getElementById('coverImg');
+  var acceptBtn = document.getElementById('acceptBtn');
+  var declineBtn = document.getElementById('declineBtn');
+  var player = document.getElementById('player');
+  var video = document.getElementById('video');
+  var loading = document.getElementById('loading');
+  var playFallback = document.getElementById('playFallback');
+  var playError = document.getElementById('playError');
+  var endScreen = document.getElementById('endScreen');
+  var replayBtn = document.getElementById('replayBtn');
+  var shareBtn = document.getElementById('shareBtn');
+  var backBtn = document.getElementById('backBtn');
+  var toastEl = document.getElementById('toast');
+
+  // 视频默认走原站同一个公开 CDN；想完全自托管就改成 'rickroll-web.mp4'
+  var VIDEO_URL = 'https://vdse.bdstatic.com/192d9a98d782d9c74c96f09db9378d93.mp4';
+  var started = false;
+  var toastTimer = 0;
+
+  // 盖在封面图两个按钮上的点击区域，坐标按原图 941×1672 的像素来
+  var HOTSPOTS = [
+    { el: acceptBtn, x: 160, y: 1114, w: 308, h: 128 },
+    { el: declineBtn, x: 468, y: 1114, w: 314, h: 128 }
+  ];
+
+  function layoutHotspots() {
+    var rect = cover.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    // 必须和 CSS 里的 object-fit 保持一致：
+    // 竖屏 cover（裁切铺满），横屏 contain（完整显示）
+    var portrait = window.matchMedia('(orientation: portrait)').matches;
+    var scale = portrait
+      ? Math.max(rect.width / IMAGE_W, rect.height / IMAGE_H)
+      : Math.min(rect.width / IMAGE_W, rect.height / IMAGE_H);
+    var offsetX = (rect.width - IMAGE_W * scale) / 2;
+    var offsetY = (rect.height - IMAGE_H * scale) / 2;
+
+    HOTSPOTS.forEach(function (item) {
+      item.el.style.left = (offsetX + item.x * scale) + 'px';
+      item.el.style.top = (offsetY + item.y * scale) + 'px';
+      item.el.style.width = (item.w * scale) + 'px';
+      item.el.style.height = (item.h * scale) + 'px';
+    });
+
+    document.body.classList.add('ready');
+  }
+
+  function toast(message) {
+    window.clearTimeout(toastTimer);
+    toastEl.textContent = message;
+    toastEl.classList.add('show');
+    toastTimer = window.setTimeout(function () {
+      toastEl.classList.remove('show');
+    }, 1900);
+  }
+
+  function requestFullscreen() {
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    var root = document.documentElement;
+    var fn = root.requestFullscreen || root.webkitRequestFullscreen ||
+      root.mozRequestFullScreen || root.msRequestFullscreen;
+    if (!fn) return;
+    try {
+      var result = fn.call(root);
+      if (result && result.catch) result.catch(function () {});
+    } catch (e) {}
+  }
+
+  function showLoading() {
+    loading.classList.add('show');
+  }
+
+  function hideLoading() {
+    loading.classList.remove('show');
+  }
+
+  function showPlayFallback() {
+    hideLoading();
+    player.classList.add('need-play');
+  }
+
+  function hidePlayFallback() {
+    player.classList.remove('need-play');
+  }
+
+  function startVideo() {
+    if (started) return;
+    started = true;
+
+    cover.classList.add('hide');
+    player.classList.add('on');
+    player.setAttribute('aria-hidden', 'false');
+    showLoading();
+    hidePlayFallback();
+    playError.hidden = true;
+
+    requestFullscreen();
+    video.volume = 0.9;
+
+    var promise;
+    try {
+      promise = video.play();
+    } catch (e) {
+      showPlayFallback();
+      return;
+    }
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        showPlayFallback();
+      });
+    }
+  }
+
+  function showEnd() {
+    hideLoading();
+    hidePlayFallback();
+    endScreen.hidden = false;
+    window.requestAnimationFrame(function () {
+      endScreen.classList.add('show');
+    });
+  }
+
+  function exitFullscreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) return;
+    var fn = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!fn) return;
+    try {
+      var result = fn.call(document);
+      if (result && result.catch) result.catch(function () {});
+    } catch (e) {}
+  }
+
+  function resetToCover() {
+    try { video.pause(); } catch (e) {}
+    try { video.currentTime = 0; } catch (e) {}
+    started = false;
+    hideLoading();
+    hidePlayFallback();
+    player.classList.remove('on');
+    player.setAttribute('aria-hidden', 'true');
+    endScreen.classList.remove('show');
+    endScreen.hidden = true;
+    cover.classList.remove('hide');
+    document.body.classList.remove('ready');
+    window.requestAnimationFrame(layoutHotspots);
+    exitFullscreen();
+  }
+
+  function replay() {
+    endScreen.classList.remove('show');
+    endScreen.hidden = true;
+    showLoading();
+    hidePlayFallback();
+    try { video.currentTime = 0; } catch (e) {}
+    requestFullscreen();
+    var promise;
+    try {
+      promise = video.play();
+    } catch (e) {
+      showPlayFallback();
+      return;
+    }
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        showPlayFallback();
+      });
+    }
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    ta.remove();
+    return ok;
+  }
+
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          resolve(true);
+        }).catch(function () {
+          resolve(fallbackCopy(text));
+        });
+        return;
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+
+  function sharePage() {
+    var url = location.href;
+    if (!/^https?:$/.test(location.protocol)) {
+      toast('这是本地文件，部署到网上后就能分享啦');
+      return;
+    }
+    if (navigator.share) {
+      navigator.share({
+        title: '您是否已满18岁',
+        text: '点开看看 👀',
+        url: url
+      }).catch(function (error) {
+        if (error && error.name === 'AbortError') return;
+        copyText(url).then(function (ok) {
+          toast(ok ? '链接已复制，去发给朋友吧' : '复制失败，手动复制地址栏链接吧');
+        });
+      });
+      return;
+    }
+    copyText(url).then(function (ok) {
+      if (ok) {
+        toast('链接已复制，去发给朋友吧');
+      } else {
+        window.prompt('复制这个链接发给朋友：', url);
+      }
+    });
+  }
+
+  acceptBtn.addEventListener('click', startVideo);
+
+  declineBtn.addEventListener('click', function () {
+    toast('乖，等你满18岁再来 😜');
+    acceptBtn.classList.remove('attention');
+    void acceptBtn.offsetWidth;
+    acceptBtn.classList.add('attention');
+    window.setTimeout(function () {
+      acceptBtn.classList.remove('attention');
+    }, 2100);
+  });
+
+  playFallback.addEventListener('click', function () {
+    hidePlayFallback();
+    showLoading();
+    var promise;
+    try {
+      promise = video.play();
+    } catch (e) {
+      showPlayFallback();
+      return;
+    }
+    if (promise && promise.catch) {
+      promise.catch(function () {
+        showPlayFallback();
+      });
+    }
+  });
+
+  video.addEventListener('playing', function () {
+    hideLoading();
+    hidePlayFallback();
+  });
+  video.addEventListener('waiting', function () {
+    if (started) showLoading();
+  });
+  video.addEventListener('canplay', hideLoading);
+  video.addEventListener('ended', showEnd);
+
+  video.addEventListener('error', function () {
+    hideLoading();
+    playError.hidden = false;
+  });
+
+  replayBtn.addEventListener('click', replay);
+  shareBtn.addEventListener('click', sharePage);
+  backBtn.addEventListener('click', resetToCover);
+
+  coverImg.addEventListener('load', layoutHotspots);
+  if (coverImg.complete) layoutHotspots();
+
+  window.addEventListener('resize', layoutHotspots);
+  window.addEventListener('orientationchange', function () {
+    window.setTimeout(layoutHotspots, 60);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', layoutHotspots);
+  }
+  if (window.ResizeObserver) {
+    new ResizeObserver(layoutHotspots).observe(cover);
+  }
+
+  video.src = VIDEO_URL;
+})();
+</script>
+</body>
+</html>

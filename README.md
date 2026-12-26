@@ -11,15 +11,18 @@
 | --- | --- |
 | `index.html` | 页面 |
 | `cover.jpg` | 封面图（941×1672） |
-| `rickroll-web.mp4` | 视频（约 17 MB，已压到适合网页播放） |
 | `share.jpg` | 推特/社交平台的链接预览图（1200×630） |
+| `rickroll-web.mp4` | 可选：想完全自托管时用的视频（约 17 MB） |
 
-三个文件必须放在同一个文件夹里。本地直接双击 `index.html` 就能测试。
+线上版默认播放原站同一个视频 CDN 上的文件（和你给的原链接同源），仓库里只放页面、封面和预览图。
+本地直接双击 `index.html` 也能测试（需要联网加载视频）。
+
+想完全自托管：把 `index.html` 里 `VIDEO_URL` 改成 `'rickroll-web.mp4'`，再把 `rickroll-web.mp4` 和页面放在同一个目录/仓库根目录。
 
 ## 发到 GitHub Pages（电脑/手机网页都行）
 
 1. 在 GitHub 新建一个**公开**仓库，比如 `rickroll`（免费账号的 Pages 需要公开仓库）。
-2. 把 `index.html`、`cover.jpg`、`rickroll-web.mp4`、`share.jpg` 四个文件上传到仓库根目录。
+2. 把 `index.html`、`cover.jpg`、`share.jpg` 上传到仓库根目录（要自托管就再加上 `rickroll-web.mp4`）。
 3. 仓库的 **Settings → Pages**：Source 选 `Deploy from a branch`，Branch 选 `main`，目录选 `/(root)`，保存。
 4. 等 1–2 分钟，刷新 Pages 设置页，拿到类似 `https://你的用户名.github.io/rickroll/` 的链接。
 
