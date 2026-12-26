@@ -146,10 +146,16 @@
   }
   .player.on { display: block; }
   .video {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
     display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+    width: min(100vw, 133.333vh);
+    height: min(75vw, 100vh);
+    width: min(100vw, 133.333dvh);
+    height: min(75vw, 100dvh);
+    object-fit: cover;
     object-position: center center;
     background: #000;
     outline: none;
